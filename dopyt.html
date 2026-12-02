@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title.dopyt">Dopyt | Trensing</title>
+<meta name="description" content="Pošlite nám krátky dopyt na výber, dovoz a inštaláciu spotrebičov. Ozveme sa vám.">
+<link rel="canonical" href="https://www.trensing.sk/dopyt.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dopyt | Trensing">
+<meta property="og:description" content="Pošlite nám krátky dopyt na výber, dovoz a inštaláciu spotrebičov. Ozveme sa vám.">
+<meta property="og:url" content="https://www.trensing.sk/dopyt.html">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Preskočiť na obsah</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Trensing"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f766e"/><path d="M9 10.5h14M16 10.5v12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>Trensing <small>Tech</small></span></a>
+    <nav class="nav" id="site-nav" data-i18n-aria="nav.aria" aria-label="Hlavná navigácia">
+      <a href="sluzby.html" data-i18n="nav.services">Služby</a>
+      <a href="vyber-spotrebica.html" data-i18n="nav.quiz">Výber spotrebiča</a>
+      <a href="faq.html" data-i18n="nav.faq">Časté otázky</a>
+      <a href="dopyt.html" aria-current="page" data-i18n="nav.request">Dopyt</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+421900000000" data-i18n-aria="hdr.call.aria" aria-label="Zavolajte nám"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.5 4-2 1.3a11 11 0 0 0 5.5 5.5l1.3-2 4 1.5V17a2.5 2.5 0 0 1-2.7 2.5C9.6 19 4.9 13.9 4.6 6.2A2.5 2.5 0 0 1 5 3.5z"/></svg><span>+421 900 000 000</span></a><!-- PLACEHOLDER phone -->
+      <a class="btn btn-primary" href="https://wa.me/421900000000" target="_blank" rel="noopener" data-i18n="hdr.wa">WhatsApp</a><!-- PLACEHOLDER WhatsApp -->
+      <div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="Jazyk"><button type="button" data-lang="sk" aria-pressed="true">SK</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="dopytp.h1">Pošlite nám dopyt</h1>
+      <p data-i18n="dopytp.lead">Povedzte nám, čo renovujete a aké spotrebiče potrebujete. Ozveme sa vám a navrhneme ďalší postup.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container form-layout">
+      <div class="form-wrap">
+        <form id="request-form" method="post" action="#">
+          <div class="form-grid">
+          <div class="form-field">
+            <label for="f-name" data-i18n="dopyt.name">Meno a priezvisko</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="f-phone" data-i18n="dopyt.phone">Telefón</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="form-field">
+            <label for="f-email" data-i18n="dopyt.email">E-mail (nepovinné)</label>
+            <input id="f-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="form-field">
+            <label for="f-town" data-i18n="dopyt.town">Mesto alebo obec</label>
+            <input id="f-town" name="town" type="text" autocomplete="address-level2" required>
+          </div>
+          </div>
+          <div class="form-field">
+            <label for="f-stage" data-i18n="dopyt.stage">V akej fáze je vaša rekonštrukcia?</label>
+            <select id="f-stage" name="stage" required>
+              <option value="" data-i18n="dopyt.stage.0">Vyberte…</option>
+              <option value="planujem" data-i18n="dopyt.stage.1">Plánujem rekonštrukciu</option>
+              <option value="hrube-prace" data-i18n="dopyt.stage.2">Prebiehajú hrubé práce</option>
+              <option value="finalne" data-i18n="dopyt.stage.3">Finálne práce / dokončovanie</option>
+              <option value="byvam" data-i18n="dopyt.stage.4">Už bývam, len meníme spotrebiče</option>
+            </select>
+          </div>
+          <fieldset class="form-field check-group">
+            <legend data-i18n="dopyt.rooms">Ktorých miestností sa to týka?</legend>
+            <div class="check-options">
+              <label class="check-opt"><input type="checkbox" name="rooms" value="Kuchyňa"><span data-i18n="dopyt.room.1">Kuchyňa</span></label>
+              <label class="check-opt"><input type="checkbox" name="rooms" value="Pracovňa / práčovňa"><span data-i18n="dopyt.room.2">Pracovňa / práčovňa</span></label>
+              <label class="check-opt"><input type="checkbox" name="rooms" value="Kúpeľňa"><span data-i18n="dopyt.room.3">Kúpeľňa</span></label>
+              <label class="check-opt"><input type="checkbox" name="rooms" value="Kúrenie / technická miestnosť"><span data-i18n="dopyt.room.4">Kúrenie / technická miestnosť</span></label>
+              <label class="check-opt"><input type="checkbox" name="rooms" value="Obývačka a ostatné izby"><span data-i18n="dopyt.room.5">Obývačka a ostatné izby</span></label>
+            </div>
+          </fieldset>
+          <div class="form-field">
+            <label for="f-message" data-i18n="dopyt.msg">Aké spotrebiče potrebujete?</label>
+            <textarea id="f-message" name="message" rows="5" data-i18n-ph="dopyt.msg.ph" placeholder="Napríklad: rúra, varná doska, digestor a umývačka do novej kuchyne"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="f-contact" data-i18n="dopyt.contact">Ako vás máme kontaktovať?</label>
+            <select id="f-contact" name="contact" required>
+              <option value="telefon" data-i18n="dopyt.contact.1">Zavolať</option>
+              <option value="whatsapp" data-i18n="dopyt.contact.2">WhatsApp</option>
+              <option value="sms" data-i18n="dopyt.contact.3">SMS</option>
+              <option value="email" data-i18n="dopyt.contact.4">E-mail</option>
+            </select>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Nechajte prázdne<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form-field consent">
+            <label class="check-opt"><input id="f-consent" name="consent" type="checkbox" value="ano" required><span data-i18n="dopyt.consent">Súhlasím so spracovaním osobných údajov na účely vybavenia dopytu. Podrobnosti sú v <a href="ochrana-osobnych-udajov.html" target="_blank" rel="noopener">zásadách ochrany osobných údajov</a>.</span></label>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit" data-i18n="dopyt.submit">Odoslať dopyt</button>
+        </form>
+        <div id="form-success" class="form-success" role="status" tabindex="-1" hidden>
+          <h2 data-i18n="dopyt.ok.h">Ďakujeme, dopyt sme prijali</h2>
+          <p data-i18n="dopyt.ok.p">Ozveme sa vám zvoleným spôsobom, spravidla do dvoch pracovných dní.</p>
+        </div>
+        <div id="form-fallback" class="form-fallback" role="alert" tabindex="-1" hidden>
+          <h2 data-i18n="dopyt.fb.h">Formulár sa nepodarilo odoslať</h2>
+          <p data-i18n="dopyt.fb.p">Zavolajte nám alebo napíšte na WhatsApp. Text z formulára sme pripravili do správy, stačí ju odoslať.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tel:+421900000000"><span data-i18n="bar.call">Zavolať</span></a><!-- PLACEHOLDER phone -->
+            <a class="btn btn-ghost" id="fb-wa" href="https://wa.me/421900000000" target="_blank" rel="noopener">WhatsApp</a><!-- PLACEHOLDER WhatsApp -->
+            <a class="btn btn-ghost" id="fb-sms" href="sms:+421900000000">SMS</a><!-- PLACEHOLDER SMS -->
+          </div>
+        </div>
+      </div>
+      <aside class="card form-aside" aria-labelledby="aside-h">
+        <h2 id="aside-h" data-i18n="dopyt.aside.h">Radšej hneď?</h2>
+        <p data-i18n="dopyt.aside.p">Zavolajte alebo napíšte, odpovieme čo najskôr.</p>
+        <ul class="aside-links">
+          <li><a href="tel:+421900000000">+421 900 000 000</a></li><!-- PLACEHOLDER phone -->
+          <li><a href="https://wa.me/421900000000" target="_blank" rel="noopener">WhatsApp</a></li><!-- PLACEHOLDER WhatsApp -->
+          <li><a href="sms:+421900000000">SMS</a></li><!-- PLACEHOLDER SMS -->
+          <li><a href="mailto:info@trensing.sk">info@trensing.sk</a></li><!-- PLACEHOLDER email -->
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Trensing"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f766e"/><path d="M9 10.5h14M16 10.5v12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span>Trensing <small>Tech</small></span></a>
+        <p data-i18n="ftr.tag">Poradenstvo pri výbere spotrebičov, dovoz a inštalácia pre vašu rekonštrukciu.</p>
+      </div>
+      <div>
+        <h2 data-i18n="ftr.contact">Kontakt</h2>
+        <ul>
+          <li><a href="tel:+421900000000">+421 900 000 000</a></li><!-- PLACEHOLDER phone -->
+          <li><a href="https://wa.me/421900000000" target="_blank" rel="noopener">WhatsApp</a></li><!-- PLACEHOLDER WhatsApp -->
+          <li><a href="sms:+421900000000">SMS</a></li><!-- PLACEHOLDER SMS -->
+          <li><a href="mailto:info@trensing.sk">info@trensing.sk</a></li><!-- PLACEHOLDER email -->
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="ftr.pages">Stránky</h2>
+        <ul>
+          <li><a href="sluzby.html" data-i18n="nav.services">Služby</a></li>
+          <li><a href="vyber-spotrebica.html" data-i18n="nav.quiz">Výber spotrebiča</a></li>
+          <li><a href="faq.html" data-i18n="nav.faq">Časté otázky</a></li>
+          <li><a href="dopyt.html" data-i18n="ftr.request">Poslať dopyt</a></li>
+          <li><a href="ochrana-osobnych-udajov.html" data-i18n="ftr.privacy">Ochrana osobných údajov</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Trensing. <span data-i18n="ftr.rights">Všetky práva vyhradené.</span></p>
+  </div>
+</footer>
+<div class="contact-bar" role="group" data-i18n-aria="bar.aria" aria-label="Rýchly kontakt">
+  <a href="tel:+421900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.5 4-2 1.3a11 11 0 0 0 5.5 5.5l1.3-2 4 1.5V17a2.5 2.5 0 0 1-2.7 2.5C9.6 19 4.9 13.9 4.6 6.2A2.5 2.5 0 0 1 5 3.5z"/></svg><span data-i18n="bar.call">Zavolať</span></a><!-- PLACEHOLDER phone -->
+  <a href="https://wa.me/421900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1-1.6-2.2-1.2-.9.9c-1-.4-1.9-1.3-2.3-2.3l.9-.9L10.6 7.7z"/></svg><span data-i18n="bar.wa">WhatsApp</span></a><!-- PLACEHOLDER WhatsApp -->
+  <a href="sms:+421900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg><span data-i18n="bar.sms">SMS</span></a><!-- PLACEHOLDER SMS -->
+</div>
+
+<script src="assets/main.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("request-form");
+  var msg = document.getElementById("f-message");
+  var fallback = document.getElementById("form-fallback");
+  var success = document.getElementById("form-success");
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var q = new URLSearchParams(location.search).get("summary");
+  if (q) msg.value = q;
+
+  function summary() {
+    var v = function (id) { return form.elements[id].value.trim(); };
+    var rs = Array.prototype.map.call(form.querySelectorAll('input[name="rooms"]:checked'), function (c) { return c.value; });
+    var lines = [TT.lang === "en" ? TT.t("dopyt.wa.intro") : "Dopyt z webu Trensing:"];
+    if (v("name")) lines.push(v("name"));
+    if (v("town")) lines.push(v("town"));
+    if (rs.length) lines.push(rs.join(", "));
+    if (v("message")) lines.push(v("message"));
+    return lines.join("\n");
+  }
+  function showFallback() {
+    var s = summary();
+    document.getElementById("fb-wa").href = TT.waLink(s);
+    document.getElementById("fb-sms").href = TT.smsLink(s);
+    fallback.hidden = false;
+    fallback.focus();
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    fallback.hidden = true;
+    if (!TT.FORM_ENDPOINT) { showFallback(); return; }
+    submitBtn.disabled = true;
+    fetch(TT.FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); form.hidden = true; success.hidden = false; success.focus(); })
+      .catch(function () { showFallback(); })
+      .then(function () { submitBtn.disabled = false; });
+  });
+})();
+</script>
+<script>
+TT.addEN({
+  "meta.title.dopyt": "Request | Trensing",
+  "dopyt.name": "Full name",
+  "dopyt.phone": "Phone",
+  "dopyt.email": "Email (optional)",
+  "dopyt.town": "Town or village",
+  "dopyt.stage.0": "Choose…",
+  "dopyt.stage.1": "I am planning a renovation",
+  "dopyt.stage.2": "Rough work is under way",
+  "dopyt.stage.3": "Final works / finishing",
+  "dopyt.stage.4": "I already live there, we are only replacing appliances",
+  "dopyt.stage": "What stage is your renovation at?",
+  "dopyt.rooms": "Which rooms is this about?",
+  "dopyt.room.1": "Kitchen",
+  "dopyt.room.2": "Utility / laundry room",
+  "dopyt.room.3": "Bathroom",
+  "dopyt.room.4": "Heating / plant room",
+  "dopyt.room.5": "Living room and other rooms",
+  "dopyt.msg.ph": "For example: oven, hob, hood and dishwasher for a new kitchen",
+  "dopyt.msg": "Which appliances do you need?",
+  "dopyt.contact.1": "Call",
+  "dopyt.contact.2": "WhatsApp",
+  "dopyt.contact.3": "SMS",
+  "dopyt.contact.4": "Email",
+  "dopyt.contact": "How should we contact you?",
+  "dopyt.consent": "I agree to my personal data being processed to handle this request. Details are in the <a href=\"ochrana-osobnych-udajov.html\" target=\"_blank\" rel=\"noopener\">privacy policy</a>.",
+  "dopyt.submit": "Send request",
+  "dopyt.ok.h": "Thank you, we received your request",
+  "dopyt.ok.p": "We will get back to you the way you chose, usually within two working days.",
+  "dopyt.fb.h": "We could not send the form",
+  "dopyt.fb.p": "Please call us or write on WhatsApp. We have prepared the text from the form into a message, you only need to send it.",
+  "bar.call": "Call",
+  "dopyt.aside.h": "Prefer to talk now?",
+  "dopyt.aside.p": "Call or write, we will reply as soon as we can.",
+  "dopyt.wa.intro": "Request from the Trensing website:",
+  "dopytp.h1": "Send us a request",
+  "dopytp.lead": "Tell us what you are renovating and which appliances you need. We will get back to you and suggest the next step."
+});
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@ const { chromium } = require("/Users/patrikgabko/.npm/_npx/9833c18b2d85bc59/node
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHOTS = path.join(ROOT, "tests", "shots");
 // Pages that later tasks will create. Remove entries as the pages land.
-const PENDING = ["sluzby.html", "faq.html", "dopyt.html", "ochrana-osobnych-udajov.html", "vyber-spotrebica.html"];
+const PENDING = ["vyber-spotrebica.html"];
 
 const shellDir = path.join(os.homedir(), "Library/Caches/ms-playwright/chromium_headless_shell-1243");
 function findBinary(dir) {
@@ -148,6 +148,41 @@ for (const file of pages) {
 }
 
 /* ---- Page-specific checks (appended by later tasks) ---- */
+
+// Task 2: request form
+{
+  const errs = [];
+  const { ctx, page } = await newPage(1280, 900, errs);
+  await page.goto(`${BASE}/dopyt.html?summary=Test%20%C5%A1`, { waitUntil: "load" });
+  const pre = await page.inputValue("#f-message");
+  if (pre !== "Test š") fail("dopyt.html", `summary prefill wrong: ${JSON.stringify(pre)}`); else ok("?summary= prefills #f-message");
+  if (await page.isVisible(".form-fallback")) fail("dopyt.html", "fallback visible before submit");
+  await page.fill("#f-name", "Ján Novák");
+  await page.fill("#f-phone", "+421900111222");
+  await page.fill("#f-town", "Žilina");
+  await page.selectOption("#f-stage", "planujem");
+  await page.check('input[name="rooms"] >> nth=0');
+  await page.check("#f-consent");
+  await page.click('#request-form button[type="submit"]');
+  await page.waitForTimeout(200);
+  if (!(await page.isVisible(".form-fallback"))) fail("dopyt.html", ".form-fallback not visible after submit with empty endpoint");
+  else {
+    ok("empty endpoint shows visible .form-fallback");
+    const wa = await page.getAttribute("#fb-wa", "href");
+    const txt = decodeURIComponent(wa.split("?text=")[1] || "");
+    if (!txt.includes("Žilina") || !txt.includes("Test š")) fail("dopyt.html", "fallback wa link does not carry the form text");
+    else ok("fallback WhatsApp link carries form text");
+  }
+  const sel = await page.$$eval("#f-stage option", (o) => o.map((x) => x.textContent));
+  for (const want of ["Plánujem rekonštrukciu", "Prebiehajú hrubé práce", "Finálne práce / dokončovanie", "Už bývam, len meníme spotrebiče"]) if (!sel.includes(want)) fail("dopyt.html", `stage option missing: ${want}`);
+  errs.forEach((x) => fail("dopyt.html", x));
+  await ctx.close();
+  const faq = fs.readFileSync(path.join(ROOT, "faq.html"), "utf8");
+  if ((faq.match(/<details/g) || []).length < 8) fail("faq.html", "fewer than 8 <details>"); else ok("faq has >= 8 questions");
+  const sl = fs.readFileSync(path.join(ROOT, "sluzby.html"), "utf8");
+  for (const id of ["kuchyna", "pracovna", "kurenie", "smart-home"]) if (!sl.includes(`id="${id}"`)) fail("sluzby.html", `missing #${id}`);
+  ok("sluzby anchors present");
+}
 
 if (browser) await browser.close();
 server.close();
