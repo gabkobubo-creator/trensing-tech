@@ -123,6 +123,8 @@ for (const file of pages) {
   }
 
   // screenshots
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); } window.scrollTo(0, 0); });
+  await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(SHOTS, `${file.replace(/\.html$/, "")}-1440.png`), fullPage: true });
   if (errors.length) errors.forEach((e) => fail(file, e));
   await ctx.close();
@@ -142,6 +144,8 @@ for (const file of pages) {
   const m390 = await newPage(390, 844, errM);
   await m390.page.goto(`${BASE}/${file}`, { waitUntil: "load" });
   await m390.page.waitForTimeout(250);
+  await m390.page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); } window.scrollTo(0, 0); });
+  await m390.page.waitForTimeout(800);
   await m390.page.screenshot({ path: path.join(SHOTS, `${file.replace(/\.html$/, "")}-390.png`), fullPage: true });
   await m390.ctx.close();
   errM.forEach((e) => fail(file, `mobile ${e}`));
@@ -234,6 +238,50 @@ for (const file of pages) {
   await page.screenshot({ path: path.join(SHOTS, "quiz-summary-390b.png"), fullPage: false });
   errs.forEach((x) => fail(F, x));
   await ctx.close();
+}
+
+// Redesign: bathroom + new kitchen options in the quiz, photo cards, anchors
+{
+  const errs = [];
+  const { ctx, page } = await newPage(390, 844, errs);
+  const F = "vyber-spotrebica.html";
+  await page.goto(`${BASE}/${F}`, { waitUntil: "load" });
+  await page.check("#q-rooms-kitchen", { force: true });
+  await page.check("#q-rooms-bathroom", { force: true });
+  await page.click("#q-next");
+  for (const id of ["assembly", "worktop", "demolition", "taps", "wc", "bathheater", "bathwasher"]) if (!(await page.$(`#q-items-${id}`))) fail(F, `missing quiz option ${id}`);
+  await page.check("#q-items-assembly", { force: true });
+  await page.check("#q-items-taps", { force: true });
+  await page.click("#q-next");
+  await page.check("#q-household-s", { force: true }); await page.click("#q-next");
+  await page.check("#q-priority-quiet", { force: true }); await page.click("#q-next");
+  await page.check("#q-timing-later", { force: true }); await page.click("#q-next");
+  const t = decodeURIComponent((await page.getAttribute("#q-wa", "href")).split("?text=")[1]);
+  if (!t.includes("Kúpeľňa") || !t.includes("Montáž kuchynskej linky") || !t.includes("Batérie a sprcha")) fail(F, `bathroom/kitchen options missing from summary: ${JSON.stringify(t)}`); else ok("quiz: bathroom and new kitchen options in summary");
+  errs.forEach((x) => fail(F, x));
+  await ctx.close();
+
+  const e2 = [];
+  const h = await newPage(1440, 900, e2);
+  await h.page.goto(`${BASE}/index.html`, { waitUntil: "load" });
+  const cards = await h.page.$$eval(".pcard", (n) => n.map((c) => { const r = c.querySelector(".pcard-img").getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  if (cards.length !== 9) fail("index.html", `expected 9 photo cards, got ${cards.length}`);
+  else if (cards.some((c) => Math.abs(c[0] - cards[0][0]) > 1 || Math.abs(c[1] - cards[0][1]) > 1)) fail("index.html", `photo cards differ in size: ${JSON.stringify(cards)}`); else ok("9 photo cards, identical image size");
+  const hrefs = await h.page.$$eval(".pcard", (n) => n.map((c) => c.getAttribute("href")));
+  for (const a of ["spotrebice", "digestor", "montaz-kuchyne", "pracovna-doska", "demontaz", "pranie", "kupelna", "kurenie-voda", "smart-domov"]) if (!hrefs.includes(`sluzby.html#${a}`)) fail("index.html", `card link to #${a} missing`);
+  const broken = await h.page.$$eval("img", (n) => n.filter((i) => i.complete && i.naturalWidth === 0).length);
+  if (broken) fail("index.html", `${broken} broken images`);
+  const imgs = await h.page.$$eval("img", (n) => n.filter((i) => !i.getAttribute("alt") || !i.getAttribute("width") || !i.getAttribute("height")).length);
+  if (imgs) fail("index.html", "img without alt/width/height");
+  await h.ctx.close();
+  const sl = fs.readFileSync(path.join(ROOT, "sluzby.html"), "utf8");
+  for (const id of ["spotrebice", "digestor", "montaz-kuchyne", "pracovna-doska", "demontaz", "pranie", "kupelna", "kurenie-voda", "smart-domov", "kuchyna"]) if (!sl.includes(`id="${id}"`)) fail("sluzby.html", `missing #${id}`);
+  ok("sluzby has a section for every service");
+  for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith(".html"))) {
+    const txt = fs.readFileSync(path.join(ROOT, f), "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+    if (/€|\bEUR\b|\d\s?eur|fixná cena|pevná cena|hodnoten|recenzi/i.test(txt)) fail(f, "price/review wording found");
+  }
+  ok("no price/review wording in pages");
 }
 
 if (browser) await browser.close();

@@ -9,6 +9,7 @@
   var ROOMS = [
     { id: "kitchen", sk: "Kuchyňa", en: "Kitchen" },
     { id: "laundry", sk: "Práčovňa", en: "Laundry room" },
+    { id: "bathroom", sk: "Kúpeľňa", en: "Bathroom" },
     { id: "heating", sk: "Kúrenie / klíma / voda", en: "Heating / cooling / water" },
     { id: "smart", sk: "Smart home", en: "Smart home" }
   ];
@@ -18,8 +19,15 @@
     { id: "hood", room: "kitchen", sk: "Digestor", en: "Cooker hood" },
     { id: "fridge", room: "kitchen", sk: "Chladnička", en: "Fridge" },
     { id: "dishwasher", room: "kitchen", sk: "Umývačka riadu", en: "Dishwasher" },
+    { id: "assembly", room: "kitchen", sk: "Montáž kuchynskej linky", en: "Kitchen unit assembly" },
+    { id: "worktop", room: "kitchen", sk: "Pracovná doska / zástena", en: "Worktop / splashback" },
+    { id: "demolition", room: "kitchen", sk: "Demontáž starej kuchyne", en: "Old kitchen removal" },
     { id: "washer", room: "laundry", sk: "Práčka", en: "Washing machine" },
     { id: "dryer", room: "laundry", sk: "Sušička", en: "Tumble dryer" },
+    { id: "taps", room: "bathroom", sk: "Batérie a sprcha", en: "Taps and shower" },
+    { id: "wc", room: "bathroom", sk: "WC a umývadlo", en: "Toilet and sink" },
+    { id: "bathheater", room: "bathroom", sk: "Ohrievač vody", en: "Water heater" },
+    { id: "bathwasher", room: "bathroom", sk: "Práčka v kúpeľni", en: "Washing machine in the bathroom" },
     { id: "heatpump", room: "heating", sk: "Tepelné čerpadlo", en: "Heat pump" },
     { id: "boiler", room: "heating", sk: "Kotol", en: "Boiler" },
     { id: "aircon", room: "heating", sk: "Klimatizácia", en: "Air conditioning" },

@@ -44,86 +44,104 @@
 <main id="main">
   <section class="hero">
     <div class="container hero-grid">
-      <div>
-        <h1 data-i18n="hero.h1">Renovujete? Poradíme s výberom spotrebičov, dovezieme ich a zapojíme.</h1>
-        <p class="hero-lead" data-i18n="hero.lead">Jeden partner pre kuchyňu, práčovňu, kúrenie aj smart domov. Vy sa venujete rekonštrukcii, o spotrebiče sa postaráme my.</p>
+      <div class="hero-text">
+        <h1 data-i18n="hero.h1">Rekonštruujete kuchyňu? Spotrebiče a montáž vybavíme za vás.</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Poradíme, privezieme, namontujeme a zapojíme. Vy sa venujete rekonštrukcii.</p>
         <div class="btn-row">
           <a class="btn btn-primary btn-lg" href="tel:+421900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.5 4-2 1.3a11 11 0 0 0 5.5 5.5l1.3-2 4 1.5V17a2.5 2.5 0 0 1-2.7 2.5C9.6 19 4.9 13.9 4.6 6.2A2.5 2.5 0 0 1 5 3.5z"/></svg><span data-i18n="hero.call">Zavolať</span></a><!-- PLACEHOLDER phone -->
           <a class="btn btn-ghost btn-lg" href="https://wa.me/421900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1-1.6-2.2-1.2-.9.9c-1-.4-1.9-1.3-2.3-2.3l.9-.9L10.6 7.7z"/></svg><span>WhatsApp</span></a><!-- PLACEHOLDER WhatsApp -->
           <a class="btn btn-ghost btn-lg" href="sms:+421900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg><span>SMS</span></a><!-- PLACEHOLDER SMS -->
         </div>
         <p class="hero-note" data-i18n="hero.note">Radšej to máte napísať? <a href="dopyt.html">Pošlite dopyt cez formulár</a>.</p>
-      </div>
-      <aside class="card hero-panel" aria-labelledby="hero-panel-h">
-        <h2 id="hero-panel-h" data-i18n="hero.panel.h">Čo za vás vyriešime</h2>
-        <ul class="check-list">
-          <li data-i18n="hero.panel.1">Výber spotrebičov podľa vášho bývania a rozpočtu</li>
-          <li data-i18n="hero.panel.2">Dovoz až k vám domov, v termíne podľa rekonštrukcie</li>
-          <li data-i18n="hero.panel.3">Zapojenie a nastavenie, aby všetko fungovalo hneď</li>
-          <li data-i18n="hero.panel.4">Jeden kontakt namiesto štyroch predajcov a montérov</li>
+        <ul class="ticks">
+          <li data-i18n="tick.1">Bezplatná porada a cenová ponuka</li>
+          <li data-i18n="tick.2">Certifikovaní technici</li>
+          <li data-i18n="tick.3">Poistená práca</li>
         </ul>
-      </aside>
+      </div>
+      <div class="hero-photo"><img src="assets/img/hero.jpg" width="1800" height="1079" alt="Moderná kuchyňa s bielymi skrinkami, varnou doskou a mramorovým ostrovčekom" data-i18n-alt="alt.hero" fetchpriority="high" decoding="async"></div>
     </div>
   </section>
 
-  <section class="section" id="ako-to-funguje" aria-labelledby="steps-h">
+  <section class="section" id="sluzby" aria-labelledby="svc-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="svc-h" data-i18n="svc.h">Čo pre vás urobíme</h2>
+        <p data-i18n="svc.lead">Od výberu spotrebičov po hotovú kuchyňu. Vyberte si, s čím potrebujete pomôcť.</p>
+      </div>
+      <div class="pcard-grid">
+        <a class="pcard" href="sluzby.html#spotrebice">
+          <span class="pcard-img"><img src="assets/img/svc-appliances.jpg" width="1200" height="800" alt="Vstavaná rúra a mikrovlnka v kuchynskej skrini" data-i18n-alt="alt.app" style="object-position:40% 50%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.app.t">Spotrebiče: výber, dovoz, zapojenie</h3><p data-i18n="hc.app.d">Poradíme s výberom, privezieme a zapojíme.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+        <a class="pcard" href="sluzby.html#digestor">
+          <span class="pcard-img"><img src="assets/img/svc-hood.jpg" width="1200" height="800" alt="Nerezový digestor nad čiernou varnou doskou" data-i18n-alt="alt.hood" style="object-position:45% 40%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.hood.t">Digestor: montáž a odvod</h3><p data-i18n="hc.hood.d">Montáž digestora a správny odvod vzduchu.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+        <a class="pcard" href="sluzby.html#montaz-kuchyne">
+          <span class="pcard-img"><img src="assets/img/svc-kitchen-assembly.jpg" width="1200" height="800" alt="Montér skrutkuje kovový držiak na dvierka kuchynskej linky" data-i18n-alt="alt.asm" style="object-position:55% 50%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.asm.t">Montáž kuchyne</h3><p data-i18n="hc.asm.d">Zložíme a vyrovnáme kuchynskú linku.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+        <a class="pcard" href="sluzby.html#pracovna-doska">
+          <span class="pcard-img"><img src="assets/img/svc-worktop.jpg" width="1200" height="800" alt="Zelená kuchynská linka s bielym obkladom a pracovnou doskou" data-i18n-alt="alt.top" style="object-position:50% 55%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.top.t">Pracovná doska a zástena</h3><p data-i18n="hc.top.d">Osadenie dosky a obkladu za linkou.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+        <a class="pcard" href="sluzby.html#demontaz">
+          <span class="pcard-img"><img src="assets/img/svc-removal.jpg" width="1200" height="800" alt="Búranie starej podlahy pri rekonštrukcii" data-i18n-alt="alt.rem" style="object-position:50% 72%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.rem.t">Demontáž starej kuchyne</h3><p data-i18n="hc.rem.d">Vrátane odvozu starých spotrebičov.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+        <a class="pcard" href="sluzby.html#pranie">
+          <span class="pcard-img"><img src="assets/img/svc-laundry.jpg" width="1200" height="800" alt="Práčka v upratanej práčovni s policami" data-i18n-alt="alt.lau" style="object-position:50% 72%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.lau.t">Práčka a sušička</h3><p data-i18n="hc.lau.d">Správne umiestnenie, prívod vody a odtok.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="jeden-kontakt" aria-labelledby="one-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="one-h" data-i18n="one.h">Jeden kontakt pre celú kuchyňu</h2>
+        <p data-i18n="one.p">Poradíme vám s výberom spotrebičov od ľubovoľnej značky a dovoz zladíme s harmonogramom vašej rekonštrukcie. Cena závisí od rozsahu prác. Ponuku dostanete skôr, než sa čokoľvek začne.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="card trust-card"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10.5l2.5 2.5L16 8"/></svg></span><h3 data-i18n="trust.1">Bezplatná porada a ponuka</h3><p data-i18n="trust.1d">Krátky rozhovor o vašej rekonštrukcii a ponuka pred začiatkom prác.</p></div>
+        <div class="card trust-card"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><h3 data-i18n="trust.2">Certifikovaní technici</h3><p data-i18n="trust.2d">Elektrina, voda a plyn: zapojenie robí technik s platným oprávnením.</p></div>
+        <div class="card trust-card"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg></span><h3 data-i18n="trust.3">Poistená práca</h3><p data-i18n="trust.3d">Naša práca u vás doma je poistená.</p></div>
+        <div class="card trust-card"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><h3 data-i18n="trust.4">Jeden kontakt</h3><p data-i18n="trust.4d">Jeden človek namiesto viacerých remeselníkov a predajcov.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tim" aria-labelledby="who-h">
+    <div class="container split">
+      <div class="split-photo"><img src="assets/img/team.jpg" width="820" height="675" alt="Technik zapája elektrický rozvádzač" data-i18n-alt="alt.team" loading="lazy" decoding="async"></div>
+      <div class="split-text">
+        <h2 id="who-h" data-i18n="who.h">Kto u vás bude robiť</h2>
+        <p data-i18n="who.p">Na každú prácu pošleme človeka, ktorý jej rozumie a má na ňu oprávnenie.</p>
+        <ul class="check-list">
+          <li data-i18n="who.1">Technik spotrebičov</li>
+          <li data-i18n="who.2">Montážnik kuchýň</li>
+          <li data-i18n="who.3">Inštalatér</li>
+          <li data-i18n="who.4">Elektrikár</li>
+          <li data-i18n="who.5">Technik s oprávnením na plyn</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="ako-to-funguje" aria-labelledby="steps-h">
     <div class="container">
       <div class="section-head">
         <h2 id="steps-h" data-i18n="steps.h">Ako to prebieha</h2>
-        <p data-i18n="steps.lead">Tri kroky od prvého telefonátu po funkčný spotrebič.</p>
+        <p data-i18n="steps.lead">Štyri kroky od prvého telefonátu po funkčnú kuchyňu.</p>
       </div>
-      <ol class="steps">
-        <li>
-          <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10.5l2.5 2.5L16 8"/></svg></span>
-          <h3 data-i18n="step.1.t">Poradíme</h3>
-          <p data-i18n="step.1.d">Porozprávame sa o vašej rekonštrukcii a navrhneme spotrebiče, ktoré sedia do priestoru, rozvodov aj rozpočtu.</p>
-        </li>
-        <li>
-          <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
-          <h3 data-i18n="step.2.t">Dovezieme</h3>
-          <p data-i18n="step.2.d">Spotrebiče doručíme v termíne, ktorý sa hodí remeselníkom na stavbe, nie skôr a nie neskôr.</p>
-        </li>
-        <li>
-          <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6a4 4 0 0 0 4.8 5.2L10 20.5a2.1 2.1 0 0 1-3-3l9.3-9.3"/><path d="M14.5 6l2.5-2.5 3.5 3.5-2.5 2.5"/></svg></span>
-          <h3 data-i18n="step.3.t">Nainštalujeme</h3>
-          <p data-i18n="step.3.d">Spotrebiče zapojíme, nastavíme a ukážeme vám, ako ich používať. Obal odvezieme.</p>
-        </li>
+      <ol class="steps steps-4">
+        <li><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.5 4-2 1.3a11 11 0 0 0 5.5 5.5l1.3-2 4 1.5V17a2.5 2.5 0 0 1-2.7 2.5C9.6 19 4.9 13.9 4.6 6.2A2.5 2.5 0 0 1 5 3.5z"/></svg></span><h3 data-i18n="step.1.t">Ozvete sa</h3><p data-i18n="step.1.d">Zavolajte, napíšte na WhatsApp, SMS alebo cez formulár.</p></li>
+        <li><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><h3 data-i18n="step.2.t">Poradíme a pošleme ponuku</h3><p data-i18n="step.2.d">Povieme vám, čo sa hodí do vášho priestoru, a pošleme ponuku.</p></li>
+        <li><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><h3 data-i18n="step.3.t">Dovezieme v termíne</h3><p data-i18n="step.3.d">Spotrebiče privezieme vtedy, keď ich remeselníci potrebujú.</p></li>
+        <li><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6a4 4 0 0 0 4.8 5.2L10 20.5a2.1 2.1 0 0 1-3-3l9.3-9.3"/><path d="M14.5 6l2.5-2.5 3.5 3.5-2.5 2.5"/></svg></span><h3 data-i18n="step.4.t">Namontujeme a zapojíme</h3><p data-i18n="step.4.d">Všetko nainštalujeme, nastavíme a ukážeme vám, ako to používať.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="oblasti" aria-labelledby="cat-h">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="cat-h" data-i18n="cat.h">S čím vám pomôžeme</h2>
-        <p data-i18n="cat.lead">Štyri oblasti, v ktorých sa pri rekonštrukcii najčastejšie rozhoduje.</p>
-      </div>
-      <div class="card-grid">
-        <a class="card card-link" href="sluzby.html#kuchyna">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="8.5" cy="9" r="2"/><circle cx="15.5" cy="9" r="2"/><circle cx="8.5" cy="15.5" r="2"/><circle cx="15.5" cy="15.5" r="2"/></svg></span>
-          <h3 data-i18n="cat.kit.t">Kuchyňa</h3>
-          <p data-i18n="cat.kit.d">Rúry, varné dosky, digestory, chladničky a umývačky, ktoré sa zmestia do linky.</p>
-          <span class="card-more" data-i18n="cat.more">Viac o službe</span>
-        </a>
-        <a class="card card-link" href="sluzby.html#pranie">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="13" r="4"/><path d="M7.5 6.5h.01M11 6.5h5"/></svg></span>
-          <h3 data-i18n="cat.lau.t">Pranie a sušenie</h3>
-          <p data-i18n="cat.lau.d">Práčky a sušičky vrátane správneho umiestnenia, prívodu vody a odtoku.</p>
-          <span class="card-more" data-i18n="cat.more">Viac o službe</span>
-        </a>
-        <a class="card card-link" href="sluzby.html#kurenie-voda">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>
-          <h3 data-i18n="cat.heat.t">Kúrenie, klíma a voda</h3>
-          <p data-i18n="cat.heat.d">Tepelné čerpadlá, klimatizácia, ohrievače vody a úpravy vody.</p>
-          <span class="card-more" data-i18n="cat.more">Viac o službe</span>
-        </a>
-        <a class="card card-link" href="sluzby.html#smart-domov">
-          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 15.2a3.5 3.5 0 0 1 5 0M12 18h.01"/></svg></span>
-          <h3 data-i18n="cat.smart.t">Smart domov a elektronika</h3>
-          <p data-i18n="cat.smart.d">Ovládanie svetiel a kúrenia, kamery, zámky a domáca sieť.</p>
-          <span class="card-more" data-i18n="cat.more">Viac o službe</span>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -146,7 +164,30 @@
     </div>
   </section>
 
-  <section class="section section-alt" aria-labelledby="faq-h">
+  <section class="section section-alt" id="dalsie-sluzby" aria-labelledby="more-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="more-h" data-i18n="more.h">Ďalšie služby</h2>
+        <p data-i18n="more.lead">Rekonštrukcia nekončí pri kuchyni. Pomôžeme aj ďalej.</p>
+      </div>
+      <div class="pcard-grid">
+        <a class="pcard" href="sluzby.html#kupelna">
+          <span class="pcard-img"><img src="assets/img/other-bathroom.jpg" width="1200" height="800" alt="Moderná kúpeľňa s voľne stojacou vaňou a dvoma umývadlami" data-i18n-alt="alt.bath" style="object-position:50% 50%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.bath.t">Kúpeľňa</h3><p data-i18n="hc.bath.d">Batérie, sprcha, WC, umývadlo a ohrievač vody.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+        <a class="pcard" href="sluzby.html#kurenie-voda">
+          <span class="pcard-img"><img src="assets/img/other-heating.jpg" width="1200" height="800" alt="Vonkajšia jednotka tepelného čerpadla pri rodinnom dome" data-i18n-alt="alt.heat" style="object-position:50% 50%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.heat.t">Kúrenie, klíma a voda</h3><p data-i18n="hc.heat.d">Tepelné čerpadlá, klimatizácia, ohrievače.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+        <a class="pcard" href="sluzby.html#smart-domov">
+          <span class="pcard-img"><img src="assets/img/other-smart.jpg" width="1200" height="800" alt="Chytrý termostat na stene, ktorý ovláda ruka" data-i18n-alt="alt.smart" style="object-position:45% 50%" loading="lazy" decoding="async"></span>
+          <span class="pcard-body"><h3 data-i18n="hc.smart.t">Smart domov a elektronika</h3><p data-i18n="hc.smart.d">Termostaty, svetlá, kamery a domáca sieť.</p><span class="card-more" data-i18n="cat.more">Viac o službe</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h">
     <div class="container">
       <div class="section-head">
         <h2 id="faq-h" data-i18n="faq.h">Časté otázky</h2>
@@ -162,20 +203,20 @@
         </details>
         <details>
           <summary data-i18n="faq.3.q">Koľko stojí vaša služba?</summary>
-          <p data-i18n="faq.3.a">Cenu vám povieme vopred, po krátkom rozhovore o vašej rekonštrukcii. Zavolajte alebo napíšte a dohodneme sa.</p>
+          <p data-i18n="faq.3.a">Cena závisí od rozsahu prác. Po krátkom rozhovore o vašej rekonštrukcii vám pošleme ponuku a až potom sa niečo začne.</p>
         </details>
       </div>
       <p class="faq-more"><a href="faq.html" data-i18n="faq.more">Všetky otázky a odpovede</a></p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="cta-h">
+  <section class="cta-band" aria-labelledby="cta-h">
     <div class="container cta">
       <div>
         <h2 id="cta-h" data-i18n="cta.h">Poďme sa porozprávať o vašej rekonštrukcii</h2>
         <p data-i18n="cta.p">Pošlite nám krátky dopyt. Ozveme sa vám a navrhneme ďalší postup.</p>
       </div>
-      <a class="btn btn-primary btn-lg" href="dopyt.html" data-i18n="cta.btn">Poslať dopyt</a>
+      <a class="btn btn-light btn-lg" href="dopyt.html" data-i18n="cta.btn">Poslať dopyt</a>
     </div>
   </section>
 </main>
@@ -219,35 +260,75 @@
 <script src="assets/main.js"></script>
 <script>
 TT.addEN({
-  "meta.title": "Trensing | Appliance advice, delivery and installation for renovations",
-  "hero.h1": "Renovating? We help you choose appliances, deliver them and connect them.",
-  "hero.lead": "One partner for the kitchen, laundry, heating and smart home. You focus on the renovation, we take care of the appliances.",
+  "cat.more": "Learn more",
+  "hc.app.t": "Appliances: selection, delivery, connection",
+  "hc.app.d": "We help you choose, deliver and connect.",
+  "alt.app": "Built-in oven and microwave in a kitchen cabinet",
+  "hc.hood.t": "Cooker hood: installation and extraction",
+  "hc.hood.d": "Hood fitting and proper air extraction.",
+  "alt.hood": "Stainless steel hood above a black hob",
+  "hc.asm.t": "Kitchen assembly",
+  "hc.asm.d": "We assemble and level your kitchen units.",
+  "alt.asm": "Installer screwing a metal bracket onto a kitchen unit door",
+  "hc.top.t": "Worktop and splashback",
+  "hc.top.d": "Fitting the worktop and the splashback.",
+  "alt.top": "Green kitchen units with a white tiled splashback and worktop",
+  "hc.rem.t": "Old kitchen removal",
+  "hc.rem.d": "Including removal of old appliances.",
+  "alt.rem": "Tearing out an old floor during a renovation",
+  "hc.lau.t": "Washer and dryer",
+  "hc.lau.d": "Proper placement, water supply and drain.",
+  "alt.lau": "Washing machine in a tidy utility room with shelves",
+  "hc.bath.t": "Bathroom",
+  "hc.bath.d": "Taps, shower, toilet, sink and water heater.",
+  "alt.bath": "Modern bathroom with a freestanding bath and two basins",
+  "hc.heat.t": "Heating, AC and water",
+  "hc.heat.d": "Heat pumps, air conditioning, water heaters.",
+  "alt.heat": "Outdoor heat pump unit next to a family house",
+  "hc.smart.t": "Smart home and electronics",
+  "hc.smart.d": "Thermostats, lights, cameras and the home network.",
+  "alt.smart": "A hand operating a smart thermostat on a wall",
+  "trust.1": "Free advice and a quote",
+  "trust.1d": "A short talk about your renovation and a quote before any work starts.",
+  "trust.2": "Certified technicians",
+  "trust.2d": "Electricity, water and gas: connections are made by a technician with valid certification.",
+  "trust.3": "Insured work",
+  "trust.3d": "Our work in your home is insured.",
+  "trust.4": "One contact",
+  "trust.4d": "One person instead of several tradespeople and sellers.",
+  "step.1.t": "You get in touch",
+  "step.1.d": "You call, message us on WhatsApp or SMS, or fill in the form.",
+  "step.2.t": "We advise and send a quote",
+  "step.2.d": "We tell you what fits your space and send a quote.",
+  "step.3.t": "We deliver on time",
+  "step.3.d": "Appliances arrive when your tradespeople need them.",
+  "step.4.t": "We install and connect",
+  "step.4.d": "We install and set everything up and show you how to use it.",
+  "who.1": "Appliance technician",
+  "who.2": "Kitchen fitter",
+  "who.3": "Plumber",
+  "who.4": "Electrician",
+  "who.5": "Gas-certified technician",
+  "alt.hero": "Modern kitchen with white cabinets, a hob and a marble island",
+  "alt.team": "Technician connecting an electrical panel",
+  "meta.title": "Trensing | Appliances and kitchen installation for renovations",
+  "hero.h1": "Renovating your kitchen? We take care of the appliances and the installation.",
+  "hero.lead": "We advise, deliver, assemble and connect. You focus on the renovation.",
   "hero.call": "Call",
   "hero.note": "Prefer to write? <a href=\"dopyt.html\">Send a request through the form</a>.",
-  "hero.panel.h": "What we take off your plate",
-  "hero.panel.1": "Choosing appliances to suit your home and budget",
-  "hero.panel.2": "Delivery to your door, timed to your renovation",
-  "hero.panel.3": "Connection and setup so everything works right away",
-  "hero.panel.4": "One contact instead of four sellers and installers",
+  "tick.1": "Free advice and a quote",
+  "tick.2": "Certified technicians",
+  "tick.3": "Insured work",
+  "svc.h": "What we do for you",
+  "svc.lead": "From choosing appliances to a finished kitchen. Pick what you need help with.",
+  "one.h": "One contact for the whole kitchen",
+  "one.p": "We advise on appliances of any brand and time delivery to your renovation schedule. The price depends on the scope of work. You get a quote before anything starts.",
+  "who.h": "Who will be working at your place",
+  "who.p": "For every job we send a person who understands it and holds the certification for it.",
   "steps.h": "How it works",
-  "steps.lead": "Three steps from the first call to a working appliance.",
-  "step.1.t": "We advise",
-  "step.1.d": "We talk through your renovation and suggest appliances that fit the space, the connections and the budget.",
-  "step.2.t": "We deliver",
-  "step.2.d": "Appliances arrive when your tradespeople need them, not too early and not too late.",
-  "step.3.t": "We install",
-  "step.3.d": "We connect and set up the appliances and show you how to use them. We take the packaging away.",
-  "cat.h": "What we help with",
-  "cat.lead": "Four areas where renovation decisions are most often made.",
-  "cat.more": "Learn more",
-  "cat.kit.t": "Kitchen",
-  "cat.kit.d": "Ovens, hobs, hoods, fridges and dishwashers that fit your cabinets.",
-  "cat.lau.t": "Washing and drying",
-  "cat.lau.d": "Washers and dryers, including the right placement, water supply and drain.",
-  "cat.heat.t": "Heating, AC and water",
-  "cat.heat.d": "Heat pumps, air conditioning, water heaters and water treatment.",
-  "cat.smart.t": "Smart home and electronics",
-  "cat.smart.d": "Control of lights and heating, cameras, locks and the home network.",
+  "steps.lead": "Four steps from the first call to a working kitchen.",
+  "more.h": "More services",
+  "more.lead": "A renovation does not end at the kitchen. We help beyond it too.",
   "quiz.h": "Not sure where to start? Answer five questions.",
   "quiz.p": "Picking an appliance takes about two minutes. You can send the summary by WhatsApp or the form and we will reply with a concrete suggestion.",
   "quiz.btn": "Start the appliance picker",
@@ -262,7 +343,7 @@ TT.addEN({
   "faq.2.q": "Do you sell appliances like an online shop?",
   "faq.2.a": "No. We help you choose, deliver and install. We have no catalogue; every suggestion is prepared for your situation.",
   "faq.3.q": "How much does your service cost?",
-  "faq.3.a": "We tell you the price up front, after a short conversation about your renovation. Call or write and we will arrange it.",
+  "faq.3.a": "The price depends on the scope of work. After a short talk about your renovation we send you a quote, and only then does anything start.",
   "faq.more": "All questions and answers",
   "cta.h": "Let us talk about your renovation",
   "cta.p": "Send us a short request. We will get back to you and suggest the next step.",
