@@ -1,0 +1,10 @@
+{
+  "name": "Trensing",
+  "short_name": "Trensing",
+  "lang": "sk",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [{ "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
