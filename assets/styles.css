@@ -257,3 +257,52 @@ fieldset.form-field legend { font-weight: 600; font-size: .98rem; padding: 0; ma
 .prose h2 { font-size: 1.35rem; margin-top: 1.8em; }
 .prose p { color: var(--muted); }
 .note-warn { background: #fef9c3; border: 1px solid #a16207; color: #422006; border-radius: 12px; padding: 16px 20px; margin-bottom: 8px; }
+
+/* ---- Appliance picker quiz (vyber-spotrebica.html) ---- */
+.quiz { min-height: 420px; max-width: 780px; }
+.q-progress { margin-bottom: 28px; }
+.q-step { margin: 0 0 10px; font-weight: 600; color: var(--teal-dark); }
+.q-bar { height: 8px; border-radius: 999px; background: var(--teal-light); overflow: hidden; }
+.q-bar span { display: block; height: 100%; background: var(--teal); border-radius: 999px; transition: width .25s; }
+fieldset.q-body { border: 0; padding: 0; margin: 0; min-width: 0; }
+.q-body { display: block; }
+.q-title { display: block; padding: 0; margin: 0 0 .3em; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; width: 100%; }
+.q-title:focus { outline: none; }
+.q-title:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.q-hint { color: var(--muted); margin: 0 0 24px; }
+.q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.q-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.q-group { margin-bottom: 28px; }
+.q-group h3 { font-size: 1.05rem; color: var(--teal-dark); margin-bottom: .6em; }
+.q-opt { position: relative; }
+.q-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.q-tile { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 18px; background: #fff; border: 2px solid var(--line); border-radius: var(--radius); font-weight: 600; font-size: 1.05rem; line-height: 1.3; transition: border-color .15s, background .15s; }
+.q-opt:hover .q-tile { border-color: var(--teal); }
+.q-mark { flex: none; width: 24px; height: 24px; border: 2px solid #94a3b8; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.q-opt input[type="radio"] + .q-tile .q-mark { border-radius: 50%; }
+.q-opt input:checked + .q-tile { border-color: var(--teal); background: var(--teal-wash); }
+.q-opt input:checked + .q-tile .q-mark { background: var(--teal); border-color: var(--teal); }
+.q-opt input:checked + .q-tile .q-mark::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.q-opt input[type="radio"]:checked + .q-tile .q-mark::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: #fff; transform: none; }
+.q-opt input:focus-visible + .q-tile { outline: 3px solid var(--teal); outline-offset: 3px; }
+.q-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; }
+.q-nav .btn { min-width: 140px; }
+.q-nav .btn[disabled] { background: #e2e8f0; color: #64748b; border-color: transparent; cursor: not-allowed; }
+.q-nav-end { justify-content: flex-start; flex-wrap: wrap; gap: 20px; }
+.q-link { background: none; border: 0; padding: 12px 4px; font: inherit; font-weight: 600; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
+.q-link:hover { color: var(--teal-dark); }
+.q-summary { padding: 8px 24px; margin-bottom: 28px; background: var(--off); }
+.q-summary dl { margin: 0; }
+.q-summary dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.q-summary dl > div:last-child { border-bottom: 0; }
+.q-summary dt { color: var(--muted); font-weight: 500; }
+.q-summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.q-send { margin-bottom: .7em; }
+@media (max-width: 560px) {
+  .q-grid, .q-grid-3 { grid-template-columns: 1fr; }
+  .q-tile { min-height: 60px; }
+  .q-nav .btn { flex: 1; min-width: 0; }
+  .q-nav-end .btn, .q-actions .btn { flex: 1 1 100%; }
+  .q-summary { padding: 4px 18px; }
+  .q-summary dl > div { grid-template-columns: 1fr; }
+}

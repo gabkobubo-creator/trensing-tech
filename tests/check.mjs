@@ -13,7 +13,7 @@ const { chromium } = require("/Users/patrikgabko/.npm/_npx/9833c18b2d85bc59/node
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHOTS = path.join(ROOT, "tests", "shots");
 // Pages that later tasks will create. Remove entries as the pages land.
-const PENDING = ["vyber-spotrebica.html"];
+const PENDING = [];
 
 const shellDir = path.join(os.homedir(), "Library/Caches/ms-playwright/chromium_headless_shell-1243");
 function findBinary(dir) {
@@ -182,6 +182,58 @@ for (const file of pages) {
   const sl = fs.readFileSync(path.join(ROOT, "sluzby.html"), "utf8");
   for (const id of ["kuchyna", "pracovna", "kurenie", "smart-home"]) if (!sl.includes(`id="${id}"`)) fail("sluzby.html", `missing #${id}`);
   ok("sluzby anchors present");
+}
+
+// Task 3: appliance picker quiz
+{
+  const errs = [];
+  const { ctx, page } = await newPage(390, 844, errs);
+  await page.goto(`${BASE}/vyber-spotrebica.html`, { waitUntil: "load" });
+  const F = "vyber-spotrebica.html";
+  const nextDisabled = () => page.$eval("#q-next", (b) => b.disabled);
+  if (!(await nextDisabled())) fail(F, "Next enabled before answering step 1"); else ok("Next disabled until answered");
+  if (!(await page.textContent("#q-step")).includes("Krok 1 z 5")) fail(F, "progress text wrong");
+  await page.check("#q-rooms-kitchen", { force: true });
+  await page.click("#q-next");
+  await page.check("#q-items-oven", { force: true });
+  await page.check("#q-items-dishwasher", { force: true });
+  await page.click("#q-next");
+  await page.check("#q-household-m", { force: true });
+  await page.click("#q-next");
+  await page.check("#q-priority-efficiency", { force: true });
+  await page.click("#q-next");
+  await page.check("#q-timing-3m", { force: true });
+  await page.click("#q-next");
+  const wa = await page.getAttribute("#q-wa", "href");
+  const txt = decodeURIComponent(wa.split("?text=")[1] || "");
+  if (!wa.startsWith("https://wa.me/") || !txt.includes("Rúra") || !txt.includes("1–3") || !txt.startsWith("Dobrý deň")) fail(F, `WhatsApp text wrong: ${JSON.stringify(txt)}`);
+  else ok("WhatsApp href decodes to the summary");
+  if (decodeURIComponent((await page.getAttribute("#q-form", "href")).split("?summary=")[1]) !== txt) fail(F, "form link does not carry the summary");
+  if (!(await page.getAttribute("#q-sms", "href")).startsWith("sms:")) fail(F, "sms link wrong");
+  await page.screenshot({ path: path.join(SHOTS, "quiz-summary-390.png"), fullPage: true });
+  // language switch re-renders the summary
+  await page.evaluate(() => TT.setLang("en"));
+  const enTxt = decodeURIComponent((await page.getAttribute("#q-wa", "href")).split("?text=")[1]);
+  if (!enTxt.includes("Oven") || !enTxt.includes("Hello")) fail(F, `EN summary not re-rendered: ${JSON.stringify(enTxt)}`); else ok("language switch re-renders summary");
+  await page.evaluate(() => TT.setLang("sk"));
+  // back to step 1, change answers
+  await page.click("#q-back"); // step 5
+  for (let i = 0; i < 4; i++) await page.click("#q-back");
+  if (!(await page.textContent("#q-step")).includes("Krok 1 z 5")) fail(F, "did not return to step 1");
+  await page.uncheck("#q-rooms-kitchen", { force: true });
+  await page.check("#q-rooms-laundry", { force: true });
+  await page.click("#q-next");
+  if (await page.$("#q-items-oven")) fail(F, "kitchen appliances still shown for laundry only");
+  if (!(await nextDisabled())) fail(F, "Next enabled with no appliance picked after room change");
+  await page.check("#q-items-washer", { force: true });
+  for (let i = 0; i < 4; i++) await page.click("#q-next");
+  const txt2 = decodeURIComponent((await page.getAttribute("#q-wa", "href")).split("?text=")[1]);
+  if (txt2.includes("Rúra") || txt2.includes("Umývačka") || !txt2.includes("Práčka") || !txt2.includes("1–3")) fail(F, `stale answers in summary: ${JSON.stringify(txt2)}`);
+  else ok("back + changed answer: no stale appliances in summary");
+  if (await page.evaluate(() => window.Quiz.summary(window.Quiz.state, "sk")) !== txt2) fail(F, "Quiz.summary disagrees with the link");
+  await page.screenshot({ path: path.join(SHOTS, "quiz-summary-390b.png"), fullPage: false });
+  errs.forEach((x) => fail(F, x));
+  await ctx.close();
 }
 
 if (browser) await browser.close();
